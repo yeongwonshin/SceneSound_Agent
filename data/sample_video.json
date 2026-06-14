@@ -1,0 +1,36 @@
+{
+  "video_id": "demo_uiq_001",
+  "title": "Rainy office sprint demo",
+  "duration": 18.0,
+  "language": "ko-KR",
+  "style": "documentary",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.0,
+      "scene_type": "street",
+      "camera_motion": "tracking",
+      "objects": ["person", "vehicle"],
+      "visual_events": ["rain", "footsteps", "car_pass"],
+      "text_overlay": "비 오는 아침, 출근길"
+    },
+    {
+      "start": 5.0,
+      "end": 11.5,
+      "scene_type": "office",
+      "camera_motion": "static",
+      "objects": ["student", "laptop", "paper"],
+      "visual_events": ["keyboard_typing", "paper_rustle", "phone_vibrate"],
+      "text_overlay": "마감 2시간 전"
+    },
+    {
+      "start": 11.5,
+      "end": 18.0,
+      "scene_type": "office",
+      "camera_motion": "pan",
+      "objects": ["student", "laptop"],
+      "visual_events": ["crowd_cheer", "keyboard_typing"],
+      "text_overlay": "제출 완료"
+    }
+  ]
+}

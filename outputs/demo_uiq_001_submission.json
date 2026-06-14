@@ -1,0 +1,321 @@
+{
+  "video": {
+    "video_id": "demo_uiq_001",
+    "title": "Rainy office sprint demo",
+    "duration": 18.0,
+    "language": "ko-KR",
+    "style": "documentary",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "visual_events": [
+          "rain",
+          "footsteps",
+          "car_pass"
+        ],
+        "objects": [
+          "person",
+          "vehicle"
+        ],
+        "scene_type": "street",
+        "camera_motion": "tracking",
+        "text_overlay": "비 오는 아침, 출근길"
+      },
+      {
+        "start": 5.0,
+        "end": 11.5,
+        "visual_events": [
+          "keyboard_typing",
+          "paper_rustle",
+          "phone_vibrate"
+        ],
+        "objects": [
+          "student",
+          "laptop",
+          "paper"
+        ],
+        "scene_type": "office",
+        "camera_motion": "static",
+        "text_overlay": "마감 2시간 전"
+      },
+      {
+        "start": 11.5,
+        "end": 18.0,
+        "visual_events": [
+          "crowd_cheer",
+          "keyboard_typing"
+        ],
+        "objects": [
+          "student",
+          "laptop"
+        ],
+        "scene_type": "office",
+        "camera_motion": "pan",
+        "text_overlay": "제출 완료"
+      }
+    ]
+  },
+  "cues": [
+    {
+      "track": "ambience",
+      "start": 0.0,
+      "end": 5.0,
+      "prompt": "urban ambience with distant traffic, light wind, and spatial depth",
+      "priority": "medium",
+      "gain_db": -17.0,
+      "pan": 0.0,
+      "tags": [
+        "street",
+        "background",
+        "continuous",
+        "ducked"
+      ]
+    },
+    {
+      "track": "foley",
+      "start": 0.0,
+      "end": 5.0,
+      "prompt": "movement foley matched to visible body/object motion, subtle cloth and handling noise",
+      "priority": "medium",
+      "gain_db": -15.0,
+      "pan": 0.0,
+      "tags": [
+        "motion",
+        "tracking",
+        "ducked"
+      ]
+    },
+    {
+      "track": "music",
+      "start": 0.0,
+      "end": 18.0,
+      "prompt": "soft documentary underscore, warm pads, low distraction",
+      "priority": "low",
+      "gain_db": -28.0,
+      "pan": 0.0,
+      "tags": [
+        "documentary",
+        "underscore",
+        "ducked"
+      ]
+    },
+    {
+      "track": "speech",
+      "start": 0.0,
+      "end": 3.5,
+      "prompt": "Korean narration: clearly read and summarize on-screen text '비 오는 아침, 출근길' in one concise sentence",
+      "priority": "critical",
+      "gain_db": -3.0,
+      "pan": 0.0,
+      "tags": [
+        "text-overlay",
+        "accessibility",
+        "ko-KR"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 0.25,
+      "end": 1.45,
+      "prompt": "car pass-by with doppler shift from left to right",
+      "priority": "high",
+      "gain_db": -9.0,
+      "pan": 0.0,
+      "tags": [
+        "car_pass",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 0.25,
+      "end": 1.45,
+      "prompt": "dense rain drops on pavement and distant wet traffic",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "rain",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 0.25,
+      "end": 1.45,
+      "prompt": "soft footsteps synchronized to movement, natural room tone",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "footsteps",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "ambience",
+      "start": 5.0,
+      "end": 11.5,
+      "prompt": "quiet office ambience with low HVAC hum and distant keyboard noise",
+      "priority": "medium",
+      "gain_db": -17.0,
+      "pan": 0.0,
+      "tags": [
+        "office",
+        "background",
+        "continuous",
+        "ducked"
+      ]
+    },
+    {
+      "track": "speech",
+      "start": 5.0,
+      "end": 9.0,
+      "prompt": "Korean narration: clearly read and summarize on-screen text '마감 2시간 전' in one concise sentence",
+      "priority": "critical",
+      "gain_db": -3.0,
+      "pan": 0.0,
+      "tags": [
+        "text-overlay",
+        "accessibility",
+        "ko-KR"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 5.25,
+      "end": 6.45,
+      "prompt": "brief paper rustle and page flip",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "paper_rustle",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 5.25,
+      "end": 6.45,
+      "prompt": "light keyboard typing with office room tone",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "keyboard_typing",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 5.25,
+      "end": 6.45,
+      "prompt": "subtle phone vibration on wooden desk",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "phone_vibrate",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "ambience",
+      "start": 11.5,
+      "end": 18.0,
+      "prompt": "quiet office ambience with low HVAC hum and distant keyboard noise",
+      "priority": "medium",
+      "gain_db": -17.0,
+      "pan": 0.0,
+      "tags": [
+        "office",
+        "background",
+        "continuous",
+        "ducked"
+      ]
+    },
+    {
+      "track": "foley",
+      "start": 11.5,
+      "end": 18.0,
+      "prompt": "movement foley matched to visible body/object motion, subtle cloth and handling noise",
+      "priority": "medium",
+      "gain_db": -15.0,
+      "pan": 0.0,
+      "tags": [
+        "motion",
+        "pan",
+        "ducked"
+      ]
+    },
+    {
+      "track": "speech",
+      "start": 11.5,
+      "end": 15.5,
+      "prompt": "Korean narration: clearly read and summarize on-screen text '제출 완료' in one concise sentence",
+      "priority": "critical",
+      "gain_db": -3.0,
+      "pan": 0.0,
+      "tags": [
+        "text-overlay",
+        "accessibility",
+        "ko-KR"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 11.75,
+      "end": 12.95,
+      "prompt": "light keyboard typing with office room tone",
+      "priority": "medium",
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "tags": [
+        "keyboard_typing",
+        "visual-sync",
+        "ducked"
+      ]
+    },
+    {
+      "track": "sfx",
+      "start": 11.75,
+      "end": 12.95,
+      "prompt": "small crowd cheer swell, not overpowering narration",
+      "priority": "high",
+      "gain_db": -9.0,
+      "pan": 0.0,
+      "tags": [
+        "crowd_cheer",
+        "visual-sync",
+        "ducked"
+      ]
+    }
+  ],
+  "report": {
+    "temporal_validity": 1.0,
+    "visual_coverage": 1.0,
+    "track_diversity": 1.0,
+    "conflict_penalty": 0.0,
+    "final_score": 1.0,
+    "notes": [
+      "Competition-ready: strong temporal validity, coverage, and track balance."
+    ]
+  },
+  "metadata": {
+    "pipeline": [
+      "load_video_spec",
+      "scene_to_multitrack_cue_planning",
+      "priority_based_ducking",
+      "coverage_and_conflict_evaluation"
+    ],
+    "submission_format": "multi_track_audio_description_json+srt"
+  }
+}

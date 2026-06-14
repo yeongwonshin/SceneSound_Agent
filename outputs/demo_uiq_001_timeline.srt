@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:05,000
+[AMBIENCE | medium | -17.0dB] urban ambience with distant traffic, light wind, and spatial depth
+
+2
+00:00:00,000 --> 00:00:05,000
+[FOLEY | medium | -15.0dB] movement foley matched to visible body/object motion, subtle cloth and handling noise
+
+3
+00:00:00,000 --> 00:00:18,000
+[MUSIC | low | -28.0dB] soft documentary underscore, warm pads, low distraction
+
+4
+00:00:00,000 --> 00:00:03,500
+[SPEECH | critical | -3.0dB] Korean narration: clearly read and summarize on-screen text '비 오는 아침, 출근길' in one concise sentence
+
+5
+00:00:00,250 --> 00:00:01,450
+[SFX | high | -9.0dB] car pass-by with doppler shift from left to right
+
+6
+00:00:00,250 --> 00:00:01,450
+[SFX | medium | -12.0dB] dense rain drops on pavement and distant wet traffic
+
+7
+00:00:00,250 --> 00:00:01,450
+[SFX | medium | -12.0dB] soft footsteps synchronized to movement, natural room tone
+
+8
+00:00:05,000 --> 00:00:11,500
+[AMBIENCE | medium | -17.0dB] quiet office ambience with low HVAC hum and distant keyboard noise
+
+9
+00:00:05,000 --> 00:00:09,000
+[SPEECH | critical | -3.0dB] Korean narration: clearly read and summarize on-screen text '마감 2시간 전' in one concise sentence
+
+10
+00:00:05,250 --> 00:00:06,450
+[SFX | medium | -12.0dB] brief paper rustle and page flip
+
+11
+00:00:05,250 --> 00:00:06,450
+[SFX | medium | -12.0dB] light keyboard typing with office room tone
+
+12
+00:00:05,250 --> 00:00:06,450
+[SFX | medium | -12.0dB] subtle phone vibration on wooden desk
+
+13
+00:00:11,500 --> 00:00:18,000
+[AMBIENCE | medium | -17.0dB] quiet office ambience with low HVAC hum and distant keyboard noise
+
+14
+00:00:11,500 --> 00:00:18,000
+[FOLEY | medium | -15.0dB] movement foley matched to visible body/object motion, subtle cloth and handling noise
+
+15
+00:00:11,500 --> 00:00:15,500
+[SPEECH | critical | -3.0dB] Korean narration: clearly read and summarize on-screen text '제출 완료' in one concise sentence
+
+16
+00:00:11,750 --> 00:00:12,950
+[SFX | medium | -12.0dB] light keyboard typing with office room tone
+
+17
+00:00:11,750 --> 00:00:12,950
+[SFX | high | -9.0dB] small crowd cheer swell, not overpowering narration

@@ -1,0 +1,13 @@
+[UNIT TEST]
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
+
+[DEMO RUN]
+video_id=demo_uiq_001
+cues=17
+final_score=1.0
+json=/mnt/data/t1_5_multitrack_v2a_agent/outputs/demo_uiq_001_submission.json
+srt=/mnt/data/t1_5_multitrack_v2a_agent/outputs/demo_uiq_001_timeline.srt
