@@ -1,47 +1,45 @@
 # T1-5 Multi-track Video-to-Audio Description Agent
 
+The primary goal is not simply to “generate high-quality audio directly from video,” but to build a **multi-track audio description generation, validation, and submission package** that can be demonstrated reliably in a competition setting.
 
-핵심 목표는 “영상에서 바로 고품질 오디오를 생성한다”가 아니라, 경진대회에서 안정적으로 보여줄 수 있는 **멀티트랙 오디오 디스크립션 생성·검증·제출 패키지**를 만드는 것입니다.
+## Key Features
 
+- Parse video-scene JSON input
+- Generate SFX prompts from visual events
+- Generate ambience based on scene type
+- Generate a music bed based on video style
+- Generate speech and narration from text overlays
+- Generate foley from moving objects
+- Apply ducking rules based on speech and SFX priority
+- Generate a multi-track timeline JSON submission file
+- Generate a human-readable SRT timeline
+- Generate an automated evaluation report
+- Include unit tests
 
-## 주요 기능
-
-- 영상 장면 JSON 입력 파싱
-- 시각 이벤트 기반 SFX 프롬프트 생성
-- 장면 유형 기반 ambience 생성
-- 영상 스타일 기반 music bed 생성
-- 텍스트 오버레이 기반 speech/narration 생성
-- 움직임 객체 기반 foley 생성
-- speech/SFX 우선순위에 따른 ducking 규칙 적용
-- 멀티트랙 타임라인 JSON 제출 파일 생성
-- SRT 형태의 사람이 읽는 타임라인 생성
-- 자동 평가 리포트 생성
-- 단위 테스트 포함
-
-## 프로젝트 구조
+## Project Structure
 
 ```text
 t1_5_multitrack_v2a_agent/
 ├── data/
-│   └── sample_video.json              # 샘플 입력
-├── outputs/                           # 실행 결과 저장
+│   └── sample_video.json              # Sample input
+├── outputs/                           # Generated outputs
 ├── scripts/
-│   └── run_demo.sh                    # 데모 실행 스크립트
+│   └── run_demo.sh                    # Demo execution script
 ├── src/v2a_multitrack/
-│   ├── cli.py                         # CLI 진입점
-│   ├── evaluator.py                   # 평가 지표 계산
-│   ├── io.py                          # JSON/SRT 입출력
-│   ├── pipeline.py                    # 전체 파이프라인
-│   ├── planner.py                     # 멀티트랙 cue 생성
-│   ├── resolver.py                    # 충돌 방지/ducking
-│   └── schemas.py                     # 데이터 구조
+│   ├── cli.py                         # CLI entry point
+│   ├── evaluator.py                   # Evaluation metric calculation
+│   ├── io.py                          # JSON/SRT input and output
+│   ├── pipeline.py                    # End-to-end pipeline
+│   ├── planner.py                     # Multi-track cue generation
+│   ├── resolver.py                    # Conflict resolution and ducking
+│   └── schemas.py                     # Data structures
 ├── tests/
-│   └── test_pipeline.py               # 단위 테스트
+│   └── test_pipeline.py               # Unit tests
 ├── pyproject.toml
 └── README.md
 ```
 
-## 실행 방법
+## Running the Project
 
 ```bash
 cd t1_5_multitrack_v2a_agent
@@ -51,27 +49,27 @@ PYTHONPATH=src python -m v2a_multitrack.cli \
   --prefix demo_uiq_001
 ```
 
-또는:
+Or:
 
 ```bash
 ./scripts/run_demo.sh
 ```
 
-## 테스트 방법
+## Running Tests
 
 ```bash
 cd t1_5_multitrack_v2a_agent
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'
 ```
 
-## 출력 파일
+## Output Files
 
 - `outputs/demo_uiq_001_submission.json`
-  - 경진대회 제출용 멀티트랙 cue + 평가 리포트
+  - Multi-track cues and an evaluation report for competition submission
 - `outputs/demo_uiq_001_timeline.srt`
-  - 사람이 검토하기 쉬운 타임라인
+  - A timeline that is easy for humans to review
 
-## 입력 JSON 예시
+## Example Input JSON
 
 ```json
 {
@@ -88,29 +86,29 @@ PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'
       "camera_motion": "tracking",
       "objects": ["person", "vehicle"],
       "visual_events": ["rain", "footsteps", "car_pass"],
-      "text_overlay": "비 오는 아침, 출근길"
+      "text_overlay": "Rainy morning commute"
     }
   ]
 }
 ```
 
-## 본 프로젝트의 차별점
+## Key Differentiator
 
-이 프로젝트는 단순히 “영상 설명문을 생성한다”가 아닙니다. 영상의 시각 정보를 트랙별 오디오 의도(intent)로 분해하고, 각 트랙의 우선순위와 시간 충돌을 조정한 뒤, 자동 평가 점수를 산출하는 **Multi-track V2A Planning Agent**입니다.
+This project does more than generate a simple “video description.” It is a **Multi-track V2A Planning Agent** that decomposes visual information into track-specific audio intents, resolves timing conflicts and priority across tracks, and produces automated evaluation scores.
 
-발표에서는 다음 흐름으로 설명하면 좋습니다.
+A strong presentation flow is:
 
-1. 기존 Video-to-Audio는 하나의 통합 프롬프트에 의존해 효과음, 배경음, 음악, 음성의 충돌을 제어하기 어렵다.
-2. 본 시스템은 영상을 장면 단위로 나누고 speech/SFX/ambience/music/foley 트랙으로 분리한다.
-3. speech와 중요한 SFX에는 높은 우선순위를 주고, music/ambience는 자동으로 ducking하여 혼선을 줄인다.
-4. 결과를 JSON/SRT로 내보내므로 실제 생성 모델 또는 심사 서버에 쉽게 연결할 수 있다.
-5. 자동 평가 리포트를 통해 coverage, diversity, conflict를 정량화하므로 연구형 과제와 구현형 데모를 동시에 만족한다.
+1. Traditional Video-to-Audio systems often rely on a single combined prompt, making it difficult to control conflicts among sound effects, ambience, music, and speech.
+2. This system divides the video into scenes and separates the output into speech, SFX, ambience, music, and foley tracks.
+3. Speech and important SFX receive higher priority, while music and ambience are automatically ducked to reduce interference.
+4. The output is exported as JSON and SRT, making it easy to connect to an audio-generation model or competition evaluation server.
+5. The automated evaluation report quantifies coverage, diversity, and conflicts, supporting both research-oriented tasks and implementation-focused demonstrations.
 
-## 고도화 아이디어(개선사항)
+## Advanced Improvement Ideas
 
-- 실제 비디오 입력: PySceneDetect, OpenCV로 장면 분할
-- 객체/행동 인식: YOLO, Grounding DINO, VideoMAE, InternVideo
-- 텍스트 인식: OCR로 text_overlay 자동 추출
-- 오디오 생성: AudioLDM, Tango, MusicGen, Bark/TTS 연동
-- 평가 고도화: CLAP score, AudioCaps similarity, human preference ranking
-- UI: Streamlit으로 업로드 → 타임라인 → 평가 리포트 시각화
+- Real video input: Scene segmentation with PySceneDetect and OpenCV
+- Object and action recognition: YOLO, Grounding DINO, VideoMAE, and InternVideo
+- Text recognition: Automatic extraction of `text_overlay` using OCR
+- Audio generation: Integration with AudioLDM, Tango, MusicGen, Bark, or TTS
+- Advanced evaluation: CLAP score, AudioCaps similarity, and human preference ranking
+- UI: Streamlit workflow for upload → timeline → evaluation report visualization
